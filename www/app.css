@@ -50,3 +50,5 @@ body.dark .print-dialog{background:#142238;color:#e5edf8;border-color:#40536a}bo
 /* Strict physical-sheet boundary */
 .sheet{box-sizing:border-box;justify-content:center;align-content:center}
 @media print{.sheet{box-sizing:border-box;justify-content:center!important;align-content:center!important;overflow:hidden!important}.photo-cell{break-inside:avoid;page-break-inside:avoid}}
+
+.production-lock{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;padding:14px 16px;border:1px solid #d5a34b;border-inline-start:4px solid #c58a22;border-radius:10px;background:#fff8e9;color:#624512;font-size:12px;line-height:1.7}.production-lock b{font-size:13px}.production-lock span{color:#80652f}body.dark .production-lock{background:#332a1b;border-color:#8d6a2d;color:#f5d99c}body.dark .production-lock span{color:#d8bd82}
