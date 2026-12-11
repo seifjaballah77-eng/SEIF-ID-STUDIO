@@ -46,3 +46,7 @@ body.dark .image-panel-settings{background:#1b2b40;border-color:#40536a}body.dar
 body.dark .print-dialog{background:#142238;color:#e5edf8;border-color:#40536a}body.dark .print-dialog select,body.dark .print-dialog input{background:#20344c;color:#e5edf8;border-color:#40536a}
 
 @media print{.classic-menubar,.classic-tools,.status-bar,.camera-panel,.print-dialog{display:none!important}.workspace-shell{display:block!important}.workspace{display:block!important}.image-panel-settings{display:none!important}.sheet.no-cut-lines .photo-cell{border-color:transparent!important}}
+
+/* Strict physical-sheet boundary */
+.sheet{box-sizing:border-box;justify-content:center;align-content:center}
+@media print{.sheet{box-sizing:border-box;justify-content:center!important;align-content:center!important;overflow:hidden!important}.photo-cell{break-inside:avoid;page-break-inside:avoid}}
