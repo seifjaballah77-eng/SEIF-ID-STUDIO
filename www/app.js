@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);let sourceImage=null,photoBg='#ffffff',d
 const presets={ '35x45':[35,45],'30x40':[30,40],'40x60':[40,60],'25x35':[25,35] };
 const papers={ '100x150':[100,150],a4:[210,297],a5:[148,210],'130x180':[130,180] };
 function dimensions(){let v=$('preset').value;return v==='custom'?[Math.max(10,+$('customW').value||35),Math.max(10,+$('customH').value||45)]:presets[v]}
-function paperSize(){let v=$('paper').value;return papers[v]}
+function paperSize(){let v=$('paper').value,[w,h]=papers[v];const orientation=$('paperOrientation')?.value||'portrait';if(orientation==='landscape'&&h>w)return [h,w];if(orientation==='portrait'&&w>h)return [h,w];return [w,h]}
 function mmPx(mm,dpi){return Math.round(mm/25.4*dpi)}
 function makeLayout(){const [pw,ph]=paperSize(),[w,h]=dimensions(),gap=Math.max(0,+$('gap').value||0),count=Math.min(60,Math.max(1,+$('count').value||1));let cols=Math.max(1,Math.floor((pw+gap)/(w+gap))),rows=Math.max(1,Math.floor((ph+gap)/(h+gap)));/* Pack automatically inside the selected paper bounds; named presets choose the print set, not unverified hardware geometry. */let fit=Math.min(count,cols*rows);return {pw,ph,w,h,gap,count,cols,rows,fit}}
 
