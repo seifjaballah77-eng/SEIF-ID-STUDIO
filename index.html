@@ -8,6 +8,16 @@
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#"><span class="brand-mark">ID</span><span><b>SEIF ID STUDIO</b><small>PHOTO PRINT WORKSPACE</small></span></a><div class="top-actions"><button id="installBtn" class="btn ghost" hidden>تثبيت التطبيق</button><button id="themeBtn" class="icon-btn" title="تغيير المظهر">◐</button></div></header>
+<nav class="classic-menubar" aria-label="Application menus">
+  <div class="menu-group"><button class="menu-trigger" data-menu="fileMenu">File</button><div class="menu-pop" id="fileMenu"><button data-command="open">Open image…</button><button data-command="duplicate">Duplicate layout</button><button data-command="exportJpg">Export JPG</button><button data-command="exportPng">Export PNG</button><hr><button data-command="print">Print…</button></div></div>
+  <div class="menu-group"><button class="menu-trigger" data-menu="editMenu">Edit</button><div class="menu-pop" id="editMenu"><button data-command="undo">Undo / Reset edit</button><button data-command="flipH">Flip horizontal</button><button data-command="flipV">Flip vertical</button><button data-command="rotateL">Rotate left</button><button data-command="rotateR">Rotate right</button><hr><button data-command="fit">Fit workspace</button></div></div>
+  <div class="menu-group"><button class="menu-trigger" data-menu="viewMenu">View</button><div class="menu-pop" id="viewMenu"><button data-command="zoomIn">Zoom in</button><button data-command="zoomOut">Zoom out</button><button data-command="actual">Actual preview</button></div></div>
+  <div class="menu-group"><button class="menu-trigger" data-menu="adjustMenu">Adjust</button><div class="menu-pop" id="adjustMenu"><button data-filter-command="bright">Brightness / Contrast</button><button data-filter-command="warm">Color tone</button><button data-filter-command="mono">Grayscale</button><button data-command="auto">Auto contrast</button></div></div>
+  <div class="menu-group"><button class="menu-trigger" data-menu="toolsMenu">Tools</button><div class="menu-pop" id="toolsMenu"><button data-command="redEye">Red-eye tool (coming in retouch module)</button><button data-command="soften">Soften skin (coming in retouch module)</button><button data-command="background">Insert background (coming in retouch module)</button></div></div>
+  <div class="menu-group"><button class="menu-trigger" data-menu="windowMenu">Window</button><div class="menu-pop" id="windowMenu"><button data-command="imagePanel">Image Panel</button><button data-command="cascade">Cascade workspace</button></div></div>
+  <div class="menu-group"><button class="menu-trigger" data-menu="helpMenu">Help</button><div class="menu-pop" id="helpMenu"><button data-command="about">About SEIF ID STUDIO</button><button data-command="printerHelp">HiTi S420 setup notes</button></div></div>
+  <span class="menu-spacer"></span><span class="workspace-label">PHOTO WORKSPACE · HYBRID</span>
+</nav>
 <main class="shell">
 <section class="intro"><div><span class="eyebrow">استوديو صور الهوية</span><h1>جهّز صورك للطباعة <em>بدقة واحتراف</em></h1><p>ارفع صورة، اختر المقاس وعدد النسخ، ثم صدّر ورقة جاهزة للطباعة.</p></div><div class="local-pill"><i></i> المعالجة على جهازك</div></section>
 <section class="panel camera-panel" id="cameraStudio">
@@ -22,10 +32,30 @@
 <div class="camera-actions secondary"><button class="btn ghost" id="cameraGridBtn" disabled>شبكة التكوين</button><button class="btn ghost" id="cameraTorchBtn" disabled>الفلاش</button><button class="btn primary" id="captureBtn" disabled>التقاط الصورة</button></div>
 <p class="camera-status" id="cameraStatus" aria-live="polite">ملاحظة: تحسين الإعدادات لا يغيّر قدرات حساس الهاتف نفسه؛ تُفعّل فقط الخيارات التي تدعمها الكاميرا.</p>
 </div></div></section>
+<div class="workspace-shell">
+<aside class="classic-tools" aria-label="Quick tools">
+  <button class="tool-btn active" data-tool="select" title="Select / Move">↖<small>Select</small></button>
+  <button class="tool-btn" data-tool="crop" title="Crop / Frame">▧<small>Crop</small></button>
+  <button class="tool-btn" data-tool="zoom" title="Zoom preview">⌕<small>Zoom</small></button>
+  <button class="tool-btn" data-tool="text" title="Text tool">T<small>Text</small></button>
+  <button class="tool-btn" data-tool="pan" title="Pan workspace">✋<small>Pan</small></button>
+  <button class="tool-btn" data-tool="red-eye" title="Red-eye retouch">◉<small>Eyes</small></button>
+  <button class="tool-btn" data-tool="skin" title="Skin retouch">◌<small>Skin</small></button>
+  <button class="tool-btn" data-tool="rotate" title="Rotate">⟳<small>Rotate</small></button>
+  <button class="tool-btn" data-tool="heal" title="Spot healing">✚<small>Heal</small></button>
+  <button class="tool-btn" data-tool="magic" title="Magic selection">✧<small>Magic</small></button>
+</aside>
 <div class="workspace">
 <aside class="panel controls">
 <div class="panel-title"><span class="step">01</span><div><h2>الصورة والإعدادات</h2><p>ابدأ بصورة واضحة للوجه</p></div></div>
 <label class="upload" id="dropZone"><input type="file" id="photoInput" accept="image/*"><span class="upload-icon">＋</span><b>اختر صورة أو اسحبها هنا</b><small>JPG · PNG · WEBP</small></label>
+<section class="image-panel-settings" id="imagePanelSettings">
+<div class="image-panel-title"><b>Image Panel</b><span>HiTi print layout</span></div>
+<div class="two-fields"><div class="field"><label for="printerModel">Printer</label><select id="printerModel"><option value="S400/S420">S400 / S420</option></select></div><div class="field"><label for="printerPaper">Media</label><select id="printerPaper"><option value="4x6">HiTi 4×6 Photo Paper</option><option value="5x7">5×7 Photo Paper</option><option value="a4">A4 (driver dependent)</option></select></div></div>
+<div class="two-fields"><div class="field"><label for="countryPreset">Country / Region</label><select id="countryPreset"><option value="custom">User Defined</option><option value="Canada">Canada</option><option value="China">China</option><option value="Europe">Europe</option><option value="India">India</option><option value="Korea">Korea</option><option value="Latin America">Latin America</option><option value="Mid East">Mid East</option><option value="New Zealand">New Zealand</option><option value="Poland">Poland</option><option value="Russia">Russia</option><option value="Australia">Australia</option><option value="Tunisia" selected>Tunisia</option></select></div><div class="field"><label for="layoutPreset">Print layout</label><select id="layoutPreset"><option value="1x8">1 × 8</option><option value="2x4" selected>2 × 4</option><option value="4x2">4 × 2</option><option value="8x1">8 × 1</option></select></div></div>
+<div class="field"><label for="regionSize">Photo size</label><select id="regionSize"><option value="35x45">35 × 45 mm</option><option value="37x47">37 × 47 mm</option><option value="51x51">51 × 51 mm</option><option value="custom">User Defined</option></select></div>
+<div class="image-panel-foot"><span>Cut borders: red preview</span><span id="printerStatus">Driver detected by Windows at print time</span></div>
+</section>
 <div class="field"><label for="preset">مقاس الصورة</label><select id="preset"><option value="35x45">35 × 45 مم — جواز سفر</option><option value="30x40">30 × 40 مم</option><option value="40x60">40 × 60 مم</option><option value="25x35">25 × 35 مم</option><option value="custom">مقاس مخصص</option></select></div>
 <div class="two-fields" id="customFields" hidden><div class="field"><label>العرض (مم)</label><input id="customW" type="number" min="10" max="100" value="35"></div><div class="field"><label>الارتفاع (مم)</label><input id="customH" type="number" min="10" max="150" value="45"></div></div>
 <div class="two-fields"><div class="field"><label for="paper">حجم الورقة</label><select id="paper"><option value="100x150">10 × 15 سم</option><option value="a4">A4</option><option value="a5">A5</option><option value="130x180">13 × 18 سم</option></select></div><div class="field"><label for="count">عدد النسخ</label><input id="count" type="number" min="1" max="60" value="8"></div></div>
@@ -42,7 +72,9 @@
 <div class="export-grid"><button id="jpgBtn" class="btn primary" disabled>تنزيل JPG</button><button id="pngBtn" class="btn ghost" disabled>تنزيل PNG</button><button id="printBtn" class="btn ghost" disabled>طباعة / حفظ PDF</button></div>
 </section>
 </div>
+</div>
+<dialog id="printDialog" class="print-dialog"><form method="dialog"><h2>Print · HiTi S420</h2><label>Printer<select id="printDevice"><option>HiTi S420</option><option>Choose printer in Windows dialog</option></select></label><label>Copies<input id="printCopies" type="number" min="1" max="99" value="1"></label><label class="check-line"><input id="cutLines" type="checkbox" checked> With cutting lines</label><div class="dialog-actions"><button value="cancel" class="btn ghost">Cancel</button><button id="applyPrint" value="apply" class="btn ghost">Apply</button><button id="confirmPrint" value="print" class="btn primary">Print</button></div><small>Chrome/Windows selects the actual HiTi driver in the system print dialog. This web build cannot silently select a physical printer.</small></form></dialog><div class="status-bar"><span id="toolStatus">Tool: Select / Move</span><span id="imageStatus">No image loaded</span><span>100%</span><span>HiTi S420 · Print via Windows driver</span></div>
 <footer>SEIF ID STUDIO <span>صنع بيد سيف</span><span>تعمل الصور محلياً دون رفعها إلى خادم</span></footer>
 </main>
-<script src="app.js"></script>
+<script src="app.js"></script><script src="studio-ui.js"></script>
 </body></html>
