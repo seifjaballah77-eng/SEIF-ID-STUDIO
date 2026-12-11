@@ -14,3 +14,33 @@
 
 .photo-blur-overlay{position:absolute;inset:0;display:block;pointer-events:none;z-index:2}
 .blur-studio .btn{white-space:nowrap}
+
+
+/* Hybrid classic workspace layer */
+.classic-menubar{height:36px;display:flex;align-items:stretch;gap:2px;padding:0 max(18px,calc((100vw - 1440px)/2));background:#e8edf3;border-bottom:1px solid #c5ced9;color:#26384c;position:sticky;top:76px;z-index:8;font:12px Tahoma,Arial,sans-serif}
+.menu-group{position:relative;display:flex}.menu-trigger{border:0;background:transparent;padding:0 13px;color:inherit;font:inherit;cursor:pointer}.menu-trigger:hover,.menu-trigger[aria-expanded="true"]{background:#d3e2f2}
+.menu-pop{display:none;position:absolute;top:35px;left:0;min-width:205px;padding:5px;background:#f5f7fa;border:1px solid #aeb9c7;box-shadow:0 8px 22px #1a2b401f;z-index:20}
+.menu-group.open .menu-pop{display:block}.menu-pop button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:8px 11px;font:12px Tahoma;color:#25364a;cursor:pointer;white-space:nowrap}.menu-pop button:hover{background:#cfe2f8}.menu-pop button:disabled{opacity:.45}.menu-pop hr{border:0;border-top:1px solid #d5dce5;margin:4px}
+.menu-spacer{flex:1}.workspace-label{align-self:center;color:#718196;font-size:9px;letter-spacing:1px}
+.workspace-shell{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:start}
+.classic-tools{position:sticky;top:120px;display:flex;flex-direction:column;gap:3px;padding:7px 5px;background:#e6ebf1;border:1px solid #c8d1dc;border-radius:9px;box-shadow:0 4px 15px #18324a12}
+.tool-btn{height:47px;border:1px solid transparent;border-radius:5px;background:transparent;color:#3a4a5d;display:flex;flex-direction:column;align-items:center;justify-content:center;font:20px Arial;cursor:pointer}
+.tool-btn small{font:9px Tahoma;margin-top:2px}.tool-btn:hover{background:#f7f9fc;border-color:#c3cfdd}.tool-btn.active{background:#d4e6f8;border-color:#8db5df;color:#145eaa}
+.image-panel-settings{margin:18px 0 20px;padding:13px;border:1px solid #c8d2df;border-radius:8px;background:#edf2f7}
+.image-panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:#263c54;font-size:12px}.image-panel-title span{font-size:9px;color:#78899c}
+.image-panel-settings .field{margin:8px 0}.image-panel-settings .field>label{font-size:10px}.image-panel-settings select{height:34px;font-size:11px}
+.image-panel-foot{display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid #d4dce5;color:#73849a;font-size:9px}
+.status-bar{display:flex;gap:20px;justify-content:space-between;align-items:center;margin:12px 0 0;padding:8px 12px;background:#e7edf4;border:1px solid #c9d3df;border-radius:7px;color:#61748a;font-size:10px}
+body.dark .classic-menubar,body.dark .classic-tools,body.dark .status-bar{background:#18283b;border-color:#33475e;color:#d2deed}
+body.dark .menu-pop{background:#1b2b40;border-color:#43566d}body.dark .menu-pop button{color:#e0e9f5}body.dark .menu-pop button:hover{background:#294765}
+body.dark .image-panel-settings{background:#1b2b40;border-color:#40536a}body.dark .image-panel-title{color:#dce7f4}body.dark .image-panel-foot{border-color:#40536a}
+@media(max-width:850px){.classic-menubar{top:65px;overflow-x:auto;padding:0 8px}.workspace-shell{grid-template-columns:1fr}.classic-tools{position:static;flex-direction:row;overflow-x:auto}.tool-btn{min-width:48px;height:43px}.status-bar{flex-wrap:wrap;gap:8px}.workspace-label{display:none}}
+
+.print-dialog{width:min(430px,calc(100vw - 28px));border:1px solid #aeb9c7;border-radius:12px;padding:0;box-shadow:0 18px 60px #142b4540;color:#24374d}
+.print-dialog::backdrop{background:#17283d77;backdrop-filter:blur(2px)}
+.print-dialog form{padding:20px}.print-dialog h2{font-size:17px;margin:0 0 16px}
+.print-dialog label{display:block;font-size:12px;font-weight:bold;margin:12px 0}
+.print-dialog select,.print-dialog input[type=number]{display:block;width:100%;height:38px;margin-top:6px;padding:0 9px;border:1px solid #ccd5df;border-radius:7px;background:white;color:#24374d}
+.print-dialog .check-line{display:flex;align-items:center;gap:8px}.print-dialog .check-line input{width:16px;height:16px}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin:17px 0 10px}.print-dialog small{display:block;color:#75869a;line-height:1.6;font-size:10px}
+body.dark .print-dialog{background:#142238;color:#e5edf8;border-color:#40536a}body.dark .print-dialog select,body.dark .print-dialog input{background:#20344c;color:#e5edf8;border-color:#40536a}
