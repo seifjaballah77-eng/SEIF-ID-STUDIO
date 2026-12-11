@@ -44,3 +44,5 @@ body.dark .image-panel-settings{background:#1b2b40;border-color:#40536a}body.dar
 .print-dialog .check-line{display:flex;align-items:center;gap:8px}.print-dialog .check-line input{width:16px;height:16px}
 .dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin:17px 0 10px}.print-dialog small{display:block;color:#75869a;line-height:1.6;font-size:10px}
 body.dark .print-dialog{background:#142238;color:#e5edf8;border-color:#40536a}body.dark .print-dialog select,body.dark .print-dialog input{background:#20344c;color:#e5edf8;border-color:#40536a}
+
+@media print{.classic-menubar,.classic-tools,.status-bar,.camera-panel,.print-dialog{display:none!important}.workspace-shell{display:block!important}.workspace{display:block!important}.image-panel-settings{display:none!important}.sheet.no-cut-lines .photo-cell{border-color:transparent!important}}
